@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Vote Blockchain</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🗳️ Système de Vote Blockchain</h1>
+        
+        <div class="status-box">
+            <p>Status: <span id="status">Non connecté</span></p>
+            <p>Compte: <span id="account">-</span></p>
+        </div>
+
+        <button id="connectBtn" class="btn-primary">Connecter MetaMask</button>
+
+        <div id="voteSection" style="display: none;">
+            <h2>Candidats</h2>
+            <div id="candidatsList" class="candidats-container"></div>
+            
+            <div class="results-section">
+                <h2>Résultats</h2>
+                <button id="refreshResults" class="btn-secondary">Actualiser</button>
+                <div id="results"></div>
+            </div>
+        </div>
+
+        <div id="adminSection" style="display: none;">
+            <h3>Administration</h3>
+            <button id="closeVoteBtn" class="btn-danger">Fermer le vote</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

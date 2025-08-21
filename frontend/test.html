@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Contract</title>
+</head>
+<body>
+    <h1>Test de connexion au contrat</h1>
+    <button onclick="testContract()">Tester</button>
+    <div id="result"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script>
+        const CONTRACT_ADDRESS = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+        
+        async function testContract() {
+            try {
+                const provider = new ethers.providers.Web3Provider(window.ethereum);
+                await provider.send("eth_requestAccounts", []);
+                
+                const code = await provider.getCode(CONTRACT_ADDRESS);
+                
+                if (code === "0x") {
+                    document.getElementById('result').innerHTML = "❌ Pas de contrat à cette adresse";
+                } else {
+                    document.getElementById('result').innerHTML = "✅ Contrat trouvé!";
+                }
+            } catch (error) {
+                document.getElementById('result').innerHTML = "❌ Erreur: " + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
